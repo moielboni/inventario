@@ -1,0 +1,112 @@
+.ticket-wrapper {
+    width: 80mm; /* también podemos usar 58mm para tickets más pequeños */
+    background: white;
+    margin: 0 auto;
+    padding: 5mm;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+/* Versión para impresión */
+@media print {
+    @page {
+        size: 80mm auto; /* Ancho fijo 80mm, altura automática (papel continuo) */
+        margin: 0;
+    }
+    
+    html, body {
+        height: auto;
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+    
+    body {
+        width: 80mm;
+    }
+    
+    .layout, .sidebar, .main-content, .top-bar {
+        display: none !important;
+    }
+    
+    .ticket-wrapper {
+        width: 80mm !important;
+        padding: 2mm 5mm 5mm 5mm !important; /* superior, derecha, inferior, izquierda */
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+    
+    /* Evitar saltos de página */
+    .ticket-header,
+    .ticket-details,
+    .ticket-table,
+    .ticket-total,
+    .ticket-footer,
+    .ticket-barcode {
+        page-break-inside: avoid;
+    }
+}
+
+.ticket-header {
+    text-align: center;
+    margin-bottom: 8px;
+    padding-top: 3mm;
+}
+
+.ticket-company {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 6px 0; /* dejar un espacio debajo del nombre */
+}
+
+.ticket-header small{
+    display: block; /* forzar salto de línea para teléfono y dirección */
+}
+
+.ticket-details {
+    margin: 10px 0;
+    padding: 5px 0;
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+}
+
+.ticket-table {
+    width: 100%;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.ticket-table th,
+.ticket-table td {
+    text-align: left;
+    padding: 3px 0;
+}
+
+.ticket-table .amount {
+    text-align: right;
+}
+
+.ticket-total {
+    margin: 10px 0;
+    padding: 5px 0;
+    border-top: 1px dashed #000;
+    text-align: right;
+}
+
+.ticket-footer {
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 3px;
+    font-size: 11px;
+}
+
+.ticket-barcode {
+    text-align: center;
+    margin: 5px 0 0 0;
+    padding-bottom: 3mm; /* Espacio mínimo para el corte */
+}
